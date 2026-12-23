@@ -189,7 +189,7 @@ static inline float dot_rvv(const float *x, const float *y, size_t n) {
         size_t vl = __riscv_vsetvl_e32m8(n - i);
         vfloat32m8_t vx = __riscv_vle32_v_f32m8(x + i, vl);
         vfloat32m8_t vy = __riscv_vle32_v_f32m8(y + i, vl);
-        vacc = __riscv_vfmacc_vv_f32m8(vacc, vx, vy, vl);
+        vacc = __riscv_vfmacc_vv_f32m8_tu(vacc, vx, vy, vl);
         i += vl;
     }
     /* reduce m8 accumulator to scalar */

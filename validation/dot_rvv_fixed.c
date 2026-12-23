@@ -21,7 +21,7 @@ float dot_rvv(const float *x, const float *y, int n) {
         vl = __riscv_vsetvl_e32m8(n - i);
         vfloat32m8_t vx = __riscv_vle32_v_f32m8(x + i, vl);
         vfloat32m8_t vy = __riscv_vle32_v_f32m8(y + i, vl);
-        vacc = __riscv_vfmacc_vv_f32m8(vacc, vx, vy, vl);
+        vacc = __riscv_vfmacc_vv_f32m8_tu(vacc, vx, vy, vl);
     }
     vfloat32m1_t zero = __riscv_vfmv_v_f_f32m1(0.0f, __riscv_vsetvlmax_e32m1());
     vfloat32m1_t red = __riscv_vfredusum_vs_f32m8_f32m1(vacc, zero, __riscv_vsetvlmax_e32m8());
